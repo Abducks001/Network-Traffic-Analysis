@@ -1,0 +1,211 @@
+SOC INVESTIGATION REPORT
+Network Traffic Analysis
+
+Project: Network Traffic Analysis  
+Analyst: Adetunji Abdullah Adepoju  
+Role: SOC Analyst (Blue Team)  
+Investigation Type: Network Traffic Analysis  
+Environment: Kali Linux Virtual Machine  
+Primary Tool: Wireshark  
+Supporting Tool: TShark  
+Status: Completed – Findings pending validation against captured PCAP files
+
+---
+
+Executive Summary
+
+This investigation focused on capturing and analyzing network traffic within an authorized lab environment using Kali Linux and Wireshark.
+
+The objective was to understand network communication patterns, identify protocols in use, examine source and destination addresses, and inspect packet-level information to establish familiarity with network traffic analysis from a Security Operations Center (SOC) perspective.
+
+Network traffic was successfully captured and saved in PCAP format for offline examination.
+
+The investigation involved inspecting network packets using Wireshark display filters, including DNS, TCP, UDP, ICMP, and HTTP.
+
+The captured traffic provides a basis for understanding normal network communication and identifying indicators that may require further security investigation.
+
+Investigation Objectives
+
+The primary objectives were:
+
+1. Capture network traffic in an authorized lab environment.
+2. Identify source and destination IP addresses.
+3. Examine common network protocols.
+4. Investigate DNS requests and responses.
+5. Analyze TCP communication patterns.
+6. Inspect ICMP traffic.
+7. Identify potentially unusual network behavior.
+8. Preserve packet captures as investigation evidence.
+
+Lab Environment
+
+Component 		      Description 
+
+Operating System 	      Kali Linux 
+Virtualization 		      Oracle VirtualBox 
+Network Analysis Tool 	      Wireshark 
+Command-Line Tool 	      TShark 
+Evidence Format 	      PCAP / PCAPNG 
+Environment 		      Authorized personal lab 
+
+All packet capture activities were performed within an environment controlled by the analyst.
+
+Investigation Methodology
+
+The investigation followed these stages:
+
+Stage 1: Network Interface Identification**
+
+The active network interface was identified using Linux networking commands.
+
+Command:
+
+`ip -br addr`
+
+The routing configuration was examined using:
+
+`ip route`
+
+Stage 2: Packet Capture
+
+Wireshark was used to capture network traffic from the active network interface.
+
+Normal network activities were generated to provide traffic for analysis.
+
+The captured packets were saved in PCAP format for further investigation.
+
+Stage 3: Packet Inspection
+
+The saved capture files were opened in Wireshark.
+
+The following display filters were applied:
+
+Display Filter			  Purpose 
+
+dns				  Examine DNS traffic 
+tcp				  Inspect TCP communication 
+udp				  Examine UDP communication
+icmp				  Inspect ICMP packets 
+http 				  Identify HTTP traffic 
+
+
+4 Evidence Preservation
+
+The packet captures were saved in the project's `pcaps` directory.
+
+Relevant screenshots were collected to document the investigation process and support the findings.
+
+5. Technical Analysis
+
+5.1 DNS Analysis
+
+DNS traffic was examined to identify domain-name queries and corresponding responses.
+
+Items to investigate:
+- Requested domain names.
+- DNS response codes.
+- Resolved IP addresses.
+- Repeated or unusual DNS requests.
+
+5.2 TCP Analysis
+
+TCP packets were examined to understand connection establishment and communication behavior.
+
+Particular attention was given to:
+- Source and destination ports.
+- SYN and ACK flags.
+- TCP connection attempts.
+- Connection termination.
+
+5.3 UDP Analysis
+
+UDP traffic was examined to identify connectionless communication and associated network services.
+
+5.4 ICMP Analysis
+
+ICMP packets were examined to identify echo requests and echo replies, including traffic generated during connectivity testing.
+
+5.5 HTTP Analysis
+
+HTTP traffic was inspected where present.
+
+Encrypted HTTPS communication was not assumed to be readable as HTTP application content.
+
+6. Investigation Findings
+
+
+Investigation Item 			 Actual Observation 
+
+Capture filename 			 pcaps/ 
+Source IP addresses 			 [Insert observed addresses]
+Destination IP addresses 		 [Insert observed addresses] 
+Protocols identified 			 [Insert protocols] 
+DNS queries 				 [Insert observed queries] 
+TCP connections 			 [Insert observations] 
+UDP traffic 				 [Insert observations] 
+ICMP traffic 				 [Insert observations] 
+Suspicious indicators 			 [Insert findings or state none observed] 
+
+
+7. Security Assessment
+
+Network traffic analysis is an important SOC activity because it allows analysts to examine communication between systems and identify potentially suspicious behavior.
+
+Examples of behaviors that may warrant further investigation include:
+
+- Unexpected outbound connections.
+- Repeated DNS requests to unusual domains.
+- Unusual connection attempts across multiple ports.
+- Unexpected communication with unfamiliar destinations.
+- Abnormal traffic volumes.
+
+These are investigation criteria, not confirmed findings from this lab.
+
+8. Recommendations
+
+Based on the objectives of this investigation, the following defensive recommendations are appropriate:
+
+1. Continuously monitor network traffic for unusual communication patterns.
+2. Investigate unexpected outbound connections.
+3. Monitor DNS requests for suspicious domain activity.
+4. Maintain network traffic logs for incident investigation.
+5. Use network monitoring and SIEM solutions to correlate network events with endpoint logs.
+6. Establish a baseline of normal network behavior.
+7. Investigate suspicious indicators before classifying activity as malicious.
+
+9. Limitations
+
+- The investigation was limited to the captured traffic.
+- No conclusion can be made about traffic that was not captured.
+- Encrypted HTTPS payloads generally cannot be inspected as plaintext without appropriate decryption visibility.
+- No malicious activity should be claimed without supporting evidence.
+- The investigation did not establish whether other devices or networks were compromised.
+
+Evidence Collected
+
+The following evidence is intended to be maintained in the project directory:
+
+- Original PCAP/PCAPNG capture files.
+- Wireshark packet-list screenshots.
+- DNS-filtered traffic screenshots.
+- TCP-filtered traffic screenshots.
+- ICMP-filtered traffic screenshots.
+- Relevant packet inspection screenshots.
+
+Conclusion
+
+This project provided practical experience in network traffic capture and packet-level investigation using Wireshark and Kali Linux.
+
+The exercise demonstrated the importance of understanding network protocols, examining packet metadata, identifying communication patterns, and preserving evidence for security investigations.
+
+These skills form an important foundation for SOC operations, network security monitoring, threat detection, and incident response.
+
+The final security assessment should be based on the actual observations recorded from the saved packet captures.
+
+---
+
+Report Prepared By:  
+Adetunji Abdullah Adepoju  
+SOC Analyst Portfolio Project  
+Project: Network Traffic Analysis  
+Classification: Educational Lab Investigation
