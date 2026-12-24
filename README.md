@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Network Traffic Analysis
 
 Project Overview
@@ -37,3 +38,6 @@ documented in their respective folders.
 
 Investigation Status
 In Progress.
+=======
+# Network-Traffic-Analysis
+>>>>>>> 600081a67f98dc62ea2a0b8bdfd42e002715a54a
